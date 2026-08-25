@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision Stopwatch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">Stop<span>Watch</span></a>
+
+    <nav class="navbar">
+      <a href="#stopwatch">Stopwatch</a>
+      <a href="#laps">Laps</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button id="themeButton" class="theme-button">🌙</button>
+  </header>
+
+  <main>
+    <section class="stopwatch-section" id="stopwatch">
+      <div class="stopwatch-card">
+        <p class="eyebrow">Precision timer</p>
+        <h1>Track every second</h1>
+
+        <div class="time-display" id="timeDisplay">
+          <span id="hours">00</span>
+          <span class="separator">:</span>
+          <span id="minutes">00</span>
+          <span class="separator">:</span>
+          <span id="seconds">00</span>
+          <span class="milliseconds">
+            .<span id="milliseconds">00</span>
+          </span>
+        </div>
+
+        <p id="statusText" class="status-text">Ready to start</p>
+
+        <div class="control-buttons">
+          <button id="startButton" class="control-button start">
+            ▶ Start
+          </button>
+
+          <button id="pauseButton" class="control-button pause" disabled>
+            ⏸ Pause
+          </button>
+
+          <button id="lapButton" class="control-button lap" disabled>
+            🚩 Lap
+          </button>
+
+          <button id="resetButton" class="control-button reset">
+            ↻ Reset
+          </button>
+        </div>
+
+        <div class="timer-info">
+          <div>
+            <span>Current lap</span>
+            <strong id="currentLap">00:00:00.00</strong>
+          </div>
+
+          <div>
+            <span>Total laps</span>
+            <strong id="lapCount">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="laps-section" id="laps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Recorded times</p>
+          <h2>Lap history</h2>
+        </div>
+
+        <button id="clearLapsButton" class="clear-button">
+          Clear Laps
+        </button>
+      </div>
+
+      <div class="lap-summary">
+        <div class="summary-card">
+          <span>🏆 Fastest lap</span>
+          <strong id="fastestLap">--:--:--.--</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>🐢 Slowest lap</span>
+          <strong id="slowestLap">--:--:--.--</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>📊 Average lap</span>
+          <strong id="averageLap">--:--:--.--</strong>
+        </div>
+      </div>
+
+      <div class="lap-table-container">
+        <table class="lap-table">
+          <thead>
+            <tr>
+              <th>Lap</th>
+              <th>Lap Time</th>
+              <th>Total Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="lapTableBody">
+            <tr class="empty-row">
+              <td colspan="4">No laps recorded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div>
+        <p class="eyebrow">About this project</p>
+        <h2>A clean stopwatch for workouts and tasks</h2>
+      </div>
+
+      <p>
+        Use this stopwatch for exercise sessions, running, studying,
+        productivity sprints, or timing coding tasks. The timer continues
+        accurately even if the browser's interval callback is delayed.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">Stop<span>Watch</span></a>
+    <p>Measure your time. Improve your performance.</p>
+    <p>© 2026 StopWatch</p>
+  </footer>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
